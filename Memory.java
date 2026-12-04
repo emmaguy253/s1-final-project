@@ -9,22 +9,27 @@ import java.util.Random;
 
 
 public class Memory extends JPanel implements MouseListener {
-    private int score;
+    //private int score;
     private int xClick = -11;
     private int yClick = -11;
     
-    
+    ArrayList<tile> tiles = new ArrayList<tile>();
    
 
     public Memory() {
 
-        this.score = score;
+        //this.score = score;
+        initializeTiles();
+
+
 
         JFrame myFrame = new JFrame();
         myFrame.setSize(400, 1000);
         myFrame.add(this);
         myFrame.setVisible(true);
         addMouseListener(this);
+        
+
     }       
     
     // -------------------------------------------------------------------------------------------------------------------------
@@ -68,14 +73,16 @@ public class Memory extends JPanel implements MouseListener {
 
  // -------------------------------------------------------------------------------------------------------------------------            
 
-        public void initializeRacers() {
+        public void initializeTiles() {
       
       for (Color color : this.setAnswer()){
 
         //setting x placement from x=100 to x=850
         int x = 100;
 
-         tile atile = new tile(x);
+         tile atile = new tile(x, color);
+        tiles.add(atile);
+
 
          x += 250;
 

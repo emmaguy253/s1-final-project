@@ -1,15 +1,12 @@
 import java.awt.*;
 
 
-
-
-
 public class tile {
 
     private int x;
     private Color answer;
     
-        public tile(int x) {
+        public tile(int x, Color answer) {
         this.x = x;
         this.answer = answer;
 
@@ -33,7 +30,7 @@ public class tile {
         g.setColor(answer);
         g.fillRect(x, 100, 150, 150); 
 
-        waitABeat(1000);
+        waitABeat(100);
          g.setColor(Color.BLACK);
         g.fillRect(x, 100, 150, 150); 
 
