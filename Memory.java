@@ -7,56 +7,100 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+
 public class Memory extends JPanel implements MouseListener {
     private int score;
     private int xClick = -11;
     private int yClick = -11;
     
+    
    
 
     public Memory() {
+
+        this.score = score;
+
         JFrame myFrame = new JFrame();
         myFrame.setSize(400, 1000);
         myFrame.add(this);
         myFrame.setVisible(true);
-      
-       
-
-
         addMouseListener(this);
     }       
     
-    public ArrayList<String> setAnswer(){
+    // -------------------------------------------------------------------------------------------------------------------------
+     public ArrayList<Color> setAnswer(){
         Random ran = new Random();
-        ArrayList<String> answer = new ArrayList<>();
-        ArrayList<String> colors = new ArrayList<>(List.of("red", "blue", "yellow", "purple"));
+        ArrayList<Color> answer = new ArrayList<>();
+        ArrayList<Color> colors = new ArrayList<>(List.of(Color.RED, Color.BLUE, Color.YELLOW, Color.PINK));
 
         for(int x = 0; x < 4; x++){
-            int a = ran.nextInt(4) + 1;
+            int a = ran.nextInt(colors.size());
             answer.add(colors.get(a));
         }
+
+
         return answer;
 
     }
+
+ // -------------------------------------------------------------------------------------------------------------------------
+
         public void paintComponent (Graphics g){
         Graphics2D g2d = (Graphics2D) g;
         g2d.setStroke(new BasicStroke(10.0f));
-        // fill three cirles well spaced
-        g.fillRect(100, 100, 150, 150); //1
-        g.fillRect(350, 100, 150, 150);
-        g.fillRect(600, 100, 150, 150);
-        g.fillRect(850, 100, 150, 150);
+        
+             g.setColor(Color.RED);
+        g.fillRect(100, 400, 150, 150); //1
+        g.setColor(Color.BLUE);
+        g.fillRect(350, 400, 150, 150);
+        g.setColor(Color.YELLOW);
+        g.fillRect(600, 400, 150, 150);
+        g.setColor(Color.PINK);
+        g.fillRect(850, 400, 150, 150);
+
+
+        // set up the game instructions
+        g.setColor(Color.BLACK);
+        g.drawString("look carefully at the sequence of colors, then select the colors in order to earn a point!", 50, 50);
+
+            }
+
+
+ // -------------------------------------------------------------------------------------------------------------------------            
+
+        public void initializeRacers() {
+      
+      for (Color color : this.setAnswer()){
+
+        //setting x placement from x=100 to x=850
+        int x = 100;
+
+         tile atile = new tile(x);
+
+         x += 250;
+
+
+      }
+    }
+   
 
         // posible colors
-        g.setColor("pink");
-        g.fillRect(100, 400, 150, 150); //1
-        g.fillRect(350, 400, 150, 150);
-        g.fillRect(600, 400, 150, 150);
-        g.fillRect(850, 400, 150, 150);
-        // conditionals that determine whether to fill a filloval
-        }
-    
+        
        
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     public void mouseDragged(MouseEvent event) {
