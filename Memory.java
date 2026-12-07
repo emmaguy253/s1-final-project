@@ -1,4 +1,3 @@
-
 //import java.util.Random;
 import java.awt.*;
 import javax.swing.*;
@@ -9,19 +8,21 @@ import java.util.Random;
 
 
 public class Memory extends JPanel implements MouseListener {
-    //private int score;
+    private int score;
     private int xClick = -11;
-    private int yClick = -11;
+    private int numguess = 0;
+    private ArrayList<Color> answers;
     
     ArrayList<tile> tiles = new ArrayList<tile>();
    
 
     public Memory() {
 
-        //this.score = score;
-        initializeTiles();
 
+        //ArrayList<Color> 
+        this.answers = setAnswer();
 
+      
 
         JFrame myFrame = new JFrame();
         myFrame.setSize(400, 1000);
@@ -45,7 +46,7 @@ public class Memory extends JPanel implements MouseListener {
 
 
         return answer;
-
+s
     }
 
  // -------------------------------------------------------------------------------------------------------------------------
@@ -68,45 +69,31 @@ public class Memory extends JPanel implements MouseListener {
         g.setColor(Color.BLACK);
         g.drawString("look carefully at the sequence of colors, then select the colors in order to earn a point!", 50, 50);
 
-            }
 
-
- // -------------------------------------------------------------------------------------------------------------------------            
-
-        public void initializeTiles() {
-      
-      for (Color color : this.setAnswer()){
+    int x = 100;
+      for (Color color : this.answers){
 
         //setting x placement from x=100 to x=850
-        int x = 100;
+        
 
-         tile atile = new tile(x, color);
-        tiles.add(atile);
+         //tile atile =
+          new tile(g, x, color);
+        //tiles.add(atile);
 
 
          x += 250;
 
 
       }
-    }
-   
-
-        // posible colors
-        
-       
-    
 
 
 
+            }
 
 
+ // -------------------------------------------------------------------------------------------------------------------------            
 
-
-
-
-
-
-
+      
 
 
 
@@ -119,8 +106,31 @@ public class Memory extends JPanel implements MouseListener {
     }
 
     public void mouseClicked(MouseEvent event) {
+        Color colorguess = null;
+        numguess ++;
+
         this.xClick = event.getX();
-        this.yClick = event.getY();
+
+        if (xClick >= 100 && xClick <= 250){
+            colorguess = Color.RED;
+        }
+        else if (xClick >= 350 && xClick <= (350 + 150)){
+            colorguess = Color.BLUE;
+        }
+
+        else if (xClick >= 600 && xClick <= (600 + 150)){
+            colorguess = Color.YELLOW;
+        }
+        else if (xClick >= 850 && xClick <= (850 + 150)){
+            colorguess = Color.PINK;
+        }
+
+
+        if (answers.get(numguess).equals(colorguess)){
+            score++;
+        }
+
+
 
 
     }
@@ -137,4 +147,3 @@ public class Memory extends JPanel implements MouseListener {
     public void mouseExited(MouseEvent event) {
     }
 }
-

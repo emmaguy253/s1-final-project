@@ -6,9 +6,12 @@ public class tile {
     private int x;
     private Color answer;
     
-        public tile(int x, Color answer) {
+    
+        public tile(Graphics g, int x, Color answer) {
         this.x = x;
         this.answer = answer;
+        draw(g);
+
 
     }
 
@@ -23,7 +26,7 @@ public class tile {
     
 
 
-     public void paintComponent (Graphics g){
+     public void draw (Graphics g){
          
         Graphics2D g2d = (Graphics2D) g;
         g2d.setStroke(new BasicStroke(10.0f));
