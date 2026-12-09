@@ -12,6 +12,11 @@ public class Memory extends JPanel implements MouseListener {
     private int xClick = -11;
     private int numguess = 0;
     private ArrayList<Color> answers;
+    private int sequenceIndex = 0;
+    private boolean showCurrentAnswer = true;
+    private boolean showingSequence = true;
+    private Timer revealTimer;
+    private final JLabel resultLabel = new JLabel("", SwingConstants.CENTER);
     
     ArrayList<tile> tiles = new ArrayList<tile>();
    
@@ -25,11 +30,32 @@ public class Memory extends JPanel implements MouseListener {
       
 
         JFrame myFrame = new JFrame();
-        myFrame.setSize(400, 1000);
+        myFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        myFrame.setSize(1100, 650);
+        setLayout(new BorderLayout());
+        add(resultLabel, BorderLayout.SOUTH);
         myFrame.add(this);
-        myFrame.setVisible(true);
         addMouseListener(this);
+
+        revealTimer = new Timer(600, event -> {
+            if (showCurrentAnswer) {
+                showCurrentAnswer = false;
+            } else {
+                sequenceIndex++;
+
+                if (sequenceIndex >= answers.size()) {
+                    showingSequence = false;
+                    revealTimer.stop();
+                } else {
+                    showCurrentAnswer = true;
+                }
+            }
+
+            repaint();
+        });
         
+        myFrame.setVisible(true);
+        revealTimer.start();
 
     }       
     
@@ -50,12 +76,23 @@ public class Memory extends JPanel implements MouseListener {
 
  // -------------------------------------------------------------------------------------------------------------------------
 
-        public void paintComponent (Graphics g){
-        Graphics2D g2d = (Graphics2D) g;
-        g2d.setStroke(new BasicStroke(10.0f));
-        
-             g.setColor(Color.RED);
-        g.fillRect(100, 400, 150, 150); //1
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        int[] positions = {100, 350, 600, 850};
+        for (int position : positions) {
+            g.setColor(Color.BLACK);
+            g.fillRect(position, 100, 150, 150);
+        }
+
+        if (showingSequence && showCurrentAnswer) {
+            g.setColor(answers.get(sequenceIndex));
+            g.fillRect(positions[sequenceIndex], 100, 150, 150);
+        }
+
+        g.setColor(Color.RED);
+        g.fillRect(100, 400, 150, 150);
         g.setColor(Color.BLUE);
         g.fillRect(350, 400, 150, 150);
         g.setColor(Color.YELLOW);
@@ -63,36 +100,16 @@ public class Memory extends JPanel implements MouseListener {
         g.setColor(Color.PINK);
         g.fillRect(850, 400, 150, 150);
 
-
-        // set up the game instructions
         g.setColor(Color.BLACK);
-        g.drawString("look carefully at the sequence of colors, then select the colors in order to earn a point!", 50, 50);
-
-
-    int x = 100;
-      for (Color color : this.answers){
-
-        //setting x placement from x=100 to x=850
-        
-
-         //tile atile =
-          new tile(g, x, color);
-        //tiles.add(atile);
-
-
-         x += 250;
-
-
-      }
-
-
-
-            }
+        g.drawString("Watch the colors, then click the correct colors bellow in order to earn points!", 50, 50);
+    }
 
 
  // -------------------------------------------------------------------------------------------------------------------------            
 
-      
+      public int numguessed(){
+        return numguess;
+      }
 
 
 
@@ -105,9 +122,12 @@ public class Memory extends JPanel implements MouseListener {
     }
 
     public void mouseClicked(MouseEvent event) {
-        Color colorguess = null;
-        numguess ++;
+        if (showingSequence || numguess >= answers.size()
+                || event.getY() < 400 || event.getY() > 550) {
+            return;
+        }
 
+        Color colorguess = null;
         this.xClick = event.getX();
 
         if (xClick >= 100 && xClick <= 250){
@@ -125,12 +145,19 @@ public class Memory extends JPanel implements MouseListener {
         }
 
 
+        if (colorguess == null) {
+            return;
+        }
+
         if (answers.get(numguess).equals(colorguess)){
             score++;
         }
 
-
-
+        numguess++;
+        if (numguess == answers.size()) {
+            resultLabel.setText("Game over! Guesses: " + numguess
+                    + " | Correct: " + score);
+        }
 
     }
 

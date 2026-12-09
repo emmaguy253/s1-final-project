@@ -15,14 +15,6 @@ public class tile {
 
     }
 
-            public void waitABeat(int ms){
-        try {
-            Thread.sleep(ms); //milliseconds
-        } catch(Exception e){
-        
-        }
-    }
-
     
 
 
@@ -33,7 +25,7 @@ public class tile {
         g.setColor(answer);
         g.fillRect(x, 100, 150, 150); 
 
-        waitABeat(100);
+
          g.setColor(Color.BLACK);
         g.fillRect(x, 100, 150, 150); 
 

@@ -16,5 +16,8 @@ public Memory(){
 }
 
 
+public int
+
+
     
 }
