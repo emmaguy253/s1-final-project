@@ -46,7 +46,6 @@ public class Memory extends JPanel implements MouseListener {
 
 
         return answer;
-s
     }
 
  // -------------------------------------------------------------------------------------------------------------------------
