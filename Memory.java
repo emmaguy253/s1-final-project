@@ -53,7 +53,7 @@ public class Memory extends JPanel implements MouseListener {
 
             repaint();
         });
-        
+        edhtdf
         myFrame.setVisible(true);
         revealTimer.start();
 
@@ -154,6 +154,7 @@ public class Memory extends JPanel implements MouseListener {
         }
 
         numguess++;
+
         if (numguess == answers.size()) {
             resultLabel.setText("Game over! Guesses: " + numguess
                     + " | Correct: " + score);
